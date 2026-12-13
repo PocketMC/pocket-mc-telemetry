@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 
 <head>
   <meta charset="UTF-8" />
@@ -8,8 +8,8 @@
   <meta name="description"
     content="Live anonymous telemetry for PocketMC: installations, active clients, and server analytics." />
 
-  <meta name="color-scheme" content="dark light" />
-  <meta name="theme-color" content="#000000" id="meta-theme-color" />
+  <meta name="color-scheme" content="light dark" id="meta-color-scheme" />
+  <meta name="theme-color" content="#f4f6fa" id="meta-theme-color" />
 
   <!-- Immediate URL clean-up & GitHub Pages SPA redirect restore -->
   <script>
@@ -40,6 +40,8 @@
         var theme = (savedTheme === 'light' || savedTheme === 'dark') ? savedTheme : (prefersDark ? 'dark' : 'light');
         document.documentElement.setAttribute('data-theme', theme);
         document.documentElement.style.colorScheme = theme;
+        var scheme = document.getElementById('meta-color-scheme');
+        if (scheme) scheme.setAttribute('content', theme);
         var themeHex = theme === 'dark' ? '#000000' : '#f4f6fa';
         document.documentElement.style.backgroundColor = themeHex;
         if (document.body) document.body.style.backgroundColor = themeHex;
