@@ -56,7 +56,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- PWA & WebAPK Manifest & Mobile App Meta -->
-  <link rel="manifest" href="./manifest.json" />
+  <link rel="manifest" href="%BASE_URL%manifest.json" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <!-- Let iOS choose status-bar contrast from the page instead of forcing a legacy style. -->
@@ -64,10 +64,10 @@
   <meta name="application-name" content="PocketMC Telemetry" />
 
   <!-- Touch and Standard App Icons -->
-  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
-  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="%BASE_URL%icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="%BASE_URL%icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="%BASE_URL%icon-512.png" />
+  <link rel="apple-touch-icon" type="image/png" sizes="180x180" href="%BASE_URL%apple-touch-icon.png?v=51" />
 
   <!-- jsVectorMap styles and deferred maps (Local offline-first with CDN fallback) -->
   <link rel="stylesheet" href="./vendor/jsvectormap.min.css" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/jsvectormap@1.7.0/dist/jsvectormap.min.css';" />
