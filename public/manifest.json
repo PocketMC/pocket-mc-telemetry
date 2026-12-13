@@ -16,7 +16,7 @@
   "categories": ["utilities", "productivity", "games"],
   "icons": [
     {
-      "src": "apple-touch-icon.png?v=51",
+      "src": "apple-touch-icon-v2.png",
       "sizes": "180x180",
       "type": "image/png",
       "purpose": "any"
