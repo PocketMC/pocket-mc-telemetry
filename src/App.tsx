@@ -32,10 +32,6 @@ export const App: React.FC = () => {
       metaThemeColor.setAttribute('content', themeHex);
     }
 
-    const appleMeta = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
-    if (appleMeta) {
-      appleMeta.setAttribute('content', theme === 'dark' ? 'black' : 'default');
-    }
   }, [theme]);
 
   const toggleTheme = () => {
