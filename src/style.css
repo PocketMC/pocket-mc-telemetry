@@ -277,7 +277,36 @@ body {
   z-index: 900;
 }
 
+/* Safari 26+ samples the computed background of fixed viewport edges,
+   rather than relying on theme-color. Keep the visual fades underneath. */
+.viewport-chrome-edge {
+  display: none;
+}
+
+@supports (-webkit-touch-callout: none) {
+  .viewport-chrome-edge {
+    display: block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    background-color: var(--bg-page);
+    pointer-events: none;
+    z-index: 10000;
+  }
+
+  .viewport-chrome-edge-top {
+    top: 0;
+    height: max(12px, env(safe-area-inset-top, 0px));
+  }
+
+  .viewport-chrome-edge-bottom {
+    bottom: 0;
+    height: max(12px, env(safe-area-inset-bottom, 0px));
+  }
+}
+
 @media print {
+  .viewport-chrome-edge,
   .viewport-edge-fade {
     display: none !important;
   }

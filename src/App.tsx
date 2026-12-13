@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useCallback, useMemo } from 'react';
 import { Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useTelemetry } from './hooks/useTelemetry';
 import { TopBar } from './components/TopBar';
@@ -11,15 +11,18 @@ export const App: React.FC = () => {
 
   // ── Theme State ──────────────────────────────────────────────────
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
-    const saved = localStorage.getItem('pmc-theme');
-    if (saved === 'light' || saved === 'dark') return saved;
+    try {
+      const saved = localStorage.getItem('pmc-theme');
+      if (saved === 'light' || saved === 'dark') return saved;
+    } catch { /* fall back to system appearance */ }
     return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   });
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
     document.documentElement.style.colorScheme = theme;
-    localStorage.setItem('pmc-theme', theme);
+    document.getElementById('meta-color-scheme')?.setAttribute('content', theme);
+    try { localStorage.setItem('pmc-theme', theme); } catch { /* storage may be unavailable */ }
 
     const themeHex = theme === 'dark' ? '#000000' : '#f4f6fa';
     document.documentElement.style.backgroundColor = themeHex;
@@ -118,6 +121,9 @@ export const App: React.FC = () => {
       {/* Viewport Edge Scroll Fades (Smooth gradient dissolve at top and bottom boundaries across all pages) */}
       <div className="viewport-edge-fade viewport-edge-fade-top" aria-hidden="true" />
       <div className="viewport-edge-fade viewport-edge-fade-bottom" aria-hidden="true" />
+      {/* Opaque edge surfaces let modern Safari sample the actual app theme. */}
+      <div className="viewport-chrome-edge viewport-chrome-edge-top" aria-hidden="true" />
+      <div className="viewport-chrome-edge viewport-chrome-edge-bottom" aria-hidden="true" />
 
       {/* Unified Top Navigation & Brand Bar */}
       <TopBar
