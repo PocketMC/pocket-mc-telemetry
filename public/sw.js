@@ -3,7 +3,7 @@
  * Native Android App-Grade Offline & Instant Cold-Launch Caching
  */
 
-const CACHE_NAME = 'pmc-telemetry-v50';
+const CACHE_NAME = 'pmc-telemetry-v51';
 
 // Core critical shell assets to cache on install
 const CRITICAL_SHELL = [
@@ -15,6 +15,7 @@ const CRITICAL_SHELL = [
   'icon-512.png',
   'icon-maskable.png',
   'apple-touch-icon.png',
+  'apple-touch-icon.png?v=51',
   'vendor/jsvectormap.min.css',
   'vendor/jsvectormap.min.js',
   'vendor/world.js'
