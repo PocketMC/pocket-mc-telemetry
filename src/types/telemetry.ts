@@ -8,6 +8,8 @@ export interface TelemetryStats {
   activeUsers24h?: number;
   openClients?: number;
   activeUsers?: number;
+  concurrentOnlineClients?: number;
+  concurrentServerHosts?: number;
   totalRunningServers?: number;
   globalUptimeHours?: number;
   totalServersCreated?: number;

@@ -192,12 +192,21 @@ export const TelemetryWorldMap: React.FC<TelemetryWorldMapProps> = ({
       }
     }
 
+    const resolveCountryMeta = (country: string) => {
+      if (COUNTRY_MAP[country]) return COUNTRY_MAP[country];
+      if (country.length === 2) {
+        const canonical = ISO_TO_COUNTRY[country.toUpperCase()];
+        if (canonical && COUNTRY_MAP[canonical]) return COUNTRY_MAP[canonical];
+      }
+      return undefined;
+    };
+
     // Calculate aggregated lookups normalized by uppercase ISO
     const regionData: Record<string, number> = {};
     const activeByIso: Record<string, number> = {};
 
     for (const [country, count] of Object.entries(stats?.installLocationDistribution || {})) {
-      const match = COUNTRY_MAP[country];
+      const match = resolveCountryMeta(country);
       if (match?.iso) {
         const iso = match.iso.toUpperCase();
         regionData[iso] = (regionData[iso] || 0) + (Number(count) || 0);
@@ -205,7 +214,7 @@ export const TelemetryWorldMap: React.FC<TelemetryWorldMapProps> = ({
     }
 
     for (const [country, count] of Object.entries(stats?.locationDistribution || {})) {
-      const match = COUNTRY_MAP[country];
+      const match = resolveCountryMeta(country);
       if (match?.iso) {
         const iso = match.iso.toUpperCase();
         activeByIso[iso] = (activeByIso[iso] || 0) + (Number(count) || 0);
@@ -227,13 +236,13 @@ export const TelemetryWorldMap: React.FC<TelemetryWorldMapProps> = ({
 
     // 1. Open Clients Markers (Green dots - visual only, non-interactive)
     for (const [country, count] of Object.entries(stats?.locationDistribution || {})) {
-      const match = COUNTRY_MAP[country];
+      const match = resolveCountryMeta(country);
       if (match?.iso && match.coords && !plottedIsos.has(match.iso.toUpperCase())) {
         const iso = match.iso.toUpperCase();
         plottedIsos.add(iso);
         const totalActive = activeByIso[iso] || Number(count) || 0;
         markers.push({
-          name: country,
+          name: ISO_TO_COUNTRY[iso] || country,
           iso,
           coords: match.coords,
           activeCount: totalActive,
@@ -258,12 +267,12 @@ export const TelemetryWorldMap: React.FC<TelemetryWorldMapProps> = ({
 
     // 2. Total Installs Markers (White dot on dark theme, Black dot on light theme - visual only)
     for (const [country] of Object.entries(stats?.installLocationDistribution || {})) {
-      const match = COUNTRY_MAP[country];
+      const match = resolveCountryMeta(country);
       if (match?.iso && match.coords && !plottedIsos.has(match.iso.toUpperCase())) {
         const iso = match.iso.toUpperCase();
         plottedIsos.add(iso);
         markers.push({
-          name: country,
+          name: ISO_TO_COUNTRY[iso] || country,
           iso,
           coords: match.coords,
           isInstalledOnly: true,

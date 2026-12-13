@@ -3,7 +3,7 @@
  * Native Android App-Grade Offline & Instant Cold-Launch Caching
  */
 
-const CACHE_NAME = 'pmc-telemetry-v53';
+const CACHE_NAME = 'pmc-telemetry-v54';
 
 // Core critical shell assets to cache on install
 const CRITICAL_SHELL = [
@@ -31,6 +31,7 @@ const SECONDARY_ASSETS = [
   'flavors/forge.png',
   'flavors/spigot.svg',
   'flavors/purpur.svg',
+  'flavors/pocketmine.png',
   'flavors/bedrock.png',
   'flavors/vanilla.png',
   'https://cdn.jsdelivr.net/npm/jsvectormap@1.7.0/dist/jsvectormap.min.css',

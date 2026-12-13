@@ -35,7 +35,7 @@ PocketMC Telemetry is the public, read-only analytics frontend for PocketMC. It 
 - **Live telemetry:** fetch on startup, poll every 30 seconds by default, or refresh manually from the navigation dock.
 - **Responsive interface:** floating header and bottom navigation, mobile-friendly cards and server engine rows with logos, counts and percentages.
 - **Light and OLED dark modes:** initial system-theme detection, persistent theme selection, and theme-aware browser metadata and safe-area layout.
-- **Server engine analytics:** breakdowns for reported engines, with recognizable logos for Fabric, Paper, NeoForge, Forge, Spigot, Purpur, Bedrock and Vanilla.
+- **Server engine analytics:** breakdowns for reported engines, with recognizable logos for Fabric, Paper, NeoForge, Forge, Spigot, Purpur, PocketMine, Bedrock and Vanilla.
 - **Interactive world map:** zoom, pan and select countries for aggregate statistics. Green markers indicate open clients; neutral markers indicate installed-only locations.
 - **Progressive Web App (PWA):** standalone installation on supported devices, Home Screen icons, app shortcuts where supported, and cached application assets.
 - **Resilient refresh:** request locking, proxy timeouts and persistence of the last successful telemetry response.

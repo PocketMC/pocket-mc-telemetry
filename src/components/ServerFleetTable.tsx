@@ -8,12 +8,13 @@ interface ServerFleetTableProps {
 
 function getServerTypeLogo(type: string): string {
   const t = type.toLowerCase();
-  if (t.includes('paper')) return 'flavors/paper.svg';
+  if (t.includes('paper') || t.includes('bukkit') || t.includes('craftbukkit')) return 'flavors/paper.svg';
   if (t.includes('fabric')) return 'flavors/fabric.png';
   if (t.includes('neoforge') || t.includes('neo')) return 'flavors/neoforge.png';
   if (t.includes('forge')) return 'flavors/forge.png';
   if (t.includes('spigot')) return 'flavors/spigot.svg';
   if (t.includes('purpur')) return 'flavors/purpur.svg';
+  if (t.includes('pocketmine') || t.includes('pmmp')) return 'flavors/pocketmine.png';
   if (t.includes('bedrock') || t.includes('bds')) return 'flavors/bedrock.png';
   if (t.includes('vanilla')) return 'flavors/vanilla.png';
   return '';
