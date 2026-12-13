@@ -220,6 +220,7 @@ html {
 
 body {
   min-height: 100vh;
+  min-height: 100dvh;
   position: relative;
   overflow-x: hidden;
   background-color: var(--bg-page) !important;
@@ -242,6 +243,7 @@ body {
 
 #root {
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
 }
@@ -289,7 +291,7 @@ body {
   max-width: 1280px;
   width: 100%;
   margin: 0 auto;
-  padding: 20px 24px 108px;
+  padding: calc(20px + env(safe-area-inset-top, 0px)) 24px 108px;
 }
 
 .main-content {
@@ -325,7 +327,7 @@ body {
 
 @media (max-width: 768px) {
   .app-wrapper {
-    padding: 12px 14px 96px;
+    padding: calc(12px + env(safe-area-inset-top, 0px)) 14px 96px;
   }
 }
 
@@ -334,7 +336,7 @@ body {
    ═══════════════════════════════════════════════════════════════ */
 .top-header-row {
   position: sticky;
-  top: 16px;
+  top: calc(16px + env(safe-area-inset-top, 0px));
   z-index: 100;
   display: flex;
   align-items: center;
@@ -837,6 +839,57 @@ body {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
 }
 
+.server-fleet-card,
+.server-fleet-card .breakdown-list,
+.server-fleet-card .breakdown-row {
+  min-width: 0;
+}
+
+.server-fleet-card .breakdown-list {
+  overflow-x: hidden;
+}
+
+.server-fleet-card .breakdown-row {
+  display: grid;
+  grid-template-columns: minmax(0, 150px) minmax(0, 1fr) minmax(56px, max-content) max-content;
+  flex: 0 0 auto;
+}
+
+.server-fleet-card .breakdown-label {
+  width: auto;
+  min-width: 0;
+  white-space: normal;
+}
+
+.server-fleet-card .breakdown-label > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.server-fleet-card .breakdown-value {
+  width: auto;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.server-fleet-card .badge-pill {
+  white-space: nowrap;
+  justify-self: end;
+}
+
+@media (max-width: 640px) {
+  .server-fleet-card .breakdown-row {
+    grid-template-columns: minmax(0, 1fr) max-content max-content;
+    gap: 8px;
+    padding-inline: 4px;
+  }
+
+  /* Counts and shares already communicate the same data on narrow screens. */
+  .server-fleet-card .breakdown-track {
+    display: none;
+  }
+}
+
 /* ── Progress Track ────────────────────────────────────────── */
 .breakdown-track {
   flex: 1;
@@ -1045,7 +1098,7 @@ body {
 
 .app-wrapper.map-mode .top-header-row {
   position: fixed;
-  top: 16px;
+  top: calc(16px + env(safe-area-inset-top, 0px));
   left: 0;
   right: 0;
   width: calc(100% - 48px);
@@ -1159,7 +1212,7 @@ body {
 
 @media (max-width: 768px) {
   .app-wrapper.map-mode .top-header-row {
-    top: 12px;
+    top: calc(12px + env(safe-area-inset-top, 0px));
     width: calc(100% - 24px);
   }
 }

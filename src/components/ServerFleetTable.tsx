@@ -34,7 +34,7 @@ export const ServerFleetTable: React.FC<ServerFleetTableProps> = ({ data }) => {
 
   if (!sortedEntries.length) {
     return (
-      <div className="breakdown-card">
+      <div className="breakdown-card server-fleet-card">
         <div style={{ padding: '16px', textAlign: 'center', color: 'var(--text-secondary)', fontSize: '12px' }}>
           No server engine telemetry recorded
         </div>
@@ -43,7 +43,7 @@ export const ServerFleetTable: React.FC<ServerFleetTableProps> = ({ data }) => {
   }
 
   return (
-    <div className="breakdown-card">
+    <div className="breakdown-card server-fleet-card">
       <div className="breakdown-header">
         <h3 className="breakdown-title">
           <span>Server Engine Distribution</span>
@@ -58,7 +58,7 @@ export const ServerFleetTable: React.FC<ServerFleetTableProps> = ({ data }) => {
 
           return (
             <div key={type} className="breakdown-row">
-              <div className="breakdown-label" style={{ width: '150px', minWidth: '150px' }}>
+              <div className="breakdown-label">
                 {logoSrc ? (
                   <img
                     className="server-logo"
